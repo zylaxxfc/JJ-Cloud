@@ -1,0 +1,26 @@
+{
+  "version": "1.0",
+  "announcement": "Connected to JJ-Cloud!",
+  "reg_tweaks": [
+    {
+      "id": "cloud.gpu_preempt",
+      "tab": "GPU & Latency",
+      "section": "Cloud Updates",
+      "title": "Disable GPU Preemption",
+      "desc": "Sets EnablePreemption = 0 under GraphicsDrivers\\Scheduler.",
+      "risk": "moderate",
+      "reboot": true,
+      "recommended": false,
+      "entries": [
+        {
+          "type": "DWORD",
+          "hive": "HKLM",
+          "path": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\\Scheduler",
+          "name": "EnablePreemption",
+          "on": 0,
+          "off": 1
+        }
+      ]
+    }
+  ]
+}
